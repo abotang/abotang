@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="267" viewBox="0 0 960 267" role="img" aria-labelledby="title desc">
 <title id="title">贡献星轨</title>
-<desc id="desc">2025-12-07 至 2026-12-08 的公开贡献日历，9 个活跃日。颜色越亮，贡献越多。</desc>
+<desc id="desc">2025-12-07 至 2026-12-09 的公开贡献日历，8 个活跃日。颜色越亮，贡献越多。</desc>
 <style>
 text {font-family:"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif}
 .ping {opacity:0; animation:ping 18s linear infinite}
@@ -21,7 +21,7 @@ text {font-family:"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif}
 </g>
 <g fill="#fff0d4"><circle cx="498" cy="38" r="1.2"/><circle cx="718" cy="29" r="1.4"/><circle cx="809" cy="56" r="1.05"/><path d="m756 35 1.2 3.8 3.8 1.2-3.8 1.2-1.2 3.8-1.2-3.8-3.8-1.2 3.8-1.2Z" opacity=".8"/></g>
 <text x="36" y="47" fill="#fff2de" font-size="25" font-weight="600">贡献星轨</text>
-<text x="923" y="46" text-anchor="end" fill="#ffdaac" font-size="15">9 个活跃日</text>
+<text x="923" y="46" text-anchor="end" fill="#ffdaac" font-size="15">8 个活跃日</text>
 <g font-size="12" fill="#d6c8df"><text x="52.00" y="85">Dec</text><text x="101.38" y="85">Jan</text><text x="183.69" y="85">Feb</text><text x="249.54" y="85">Mar</text><text x="315.38" y="85">Apr</text><text x="381.23" y="85">May</text><text x="463.54" y="85">Jun</text><text x="529.38" y="85">Jul</text><text x="595.23" y="85">Aug</text><text x="677.54" y="85">Sep</text><text x="743.38" y="85">Oct</text><text x="825.69" y="85">Nov</text><text x="891.54" y="85">Dec</text></g>
 <g fill="#c9bad2" text-anchor="middle" font-size="10"><text x="27" y="124">一</text><text x="27" y="156">三</text><text x="27" y="188">五</text></g>
 <rect x="52.00" y="99" width="11" height="11" rx="3" fill="#403454"><title>2025-12-07 · 0/4</title></rect>
@@ -355,7 +355,7 @@ text {font-family:"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif}
 <rect x="809.23" y="195" width="11" height="11" rx="3" fill="#403454"><title>2026-10-31 · 0/4</title></rect>
 <rect x="825.69" y="99" width="11" height="11" rx="3" fill="#403454"><title>2026-11-01 · 0/4</title></rect>
 <rect x="825.69" y="115" width="11" height="11" rx="3" fill="#403454"><title>2026-11-02 · 0/4</title></rect>
-<rect x="825.69" y="131" width="11" height="11" rx="3" fill="#82529b"><title>2026-11-03 · 1/4</title></rect>
+<rect x="825.69" y="131" width="11" height="11" rx="3" fill="#403454"><title>2026-11-03 · 0/4</title></rect>
 <rect x="825.69" y="147" width="11" height="11" rx="3" fill="#403454"><title>2026-11-04 · 0/4</title></rect>
 <rect x="825.69" y="163" width="11" height="11" rx="3" fill="#82529b"><title>2026-11-05 · 1/4</title></rect>
 <rect x="825.69" y="179" width="11" height="11" rx="3" fill="#403454"><title>2026-11-06 · 0/4</title></rect>
@@ -391,13 +391,14 @@ text {font-family:"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif}
 <rect x="908.00" y="99" width="11" height="11" rx="3" fill="#403454"><title>2026-12-06 · 0/4</title></rect>
 <rect x="908.00" y="115" width="11" height="11" rx="3" fill="#403454"><title>2026-12-07 · 0/4</title></rect>
 <rect x="908.00" y="131" width="11" height="11" rx="3" fill="#403454"><title>2026-12-08 · 0/4</title></rect>
+<rect x="908.00" y="147" width="11" height="11" rx="3" fill="#403454"><title>2026-12-09 · 0/4</title></rect>
 <g class="motion">
-<path d="M 46.00 160.00 L 600.73 136.50 L 732.42 136.50 L 814.73 152.50 L 831.19 136.50 L 831.19 168.50 L 847.65 136.50 L 864.12 152.50 L 880.58 184.50 L 897.04 184.50 L 926.00 152.00" fill="none" stroke="#ca8ecf" stroke-width="1.3" stroke-linejoin="round" opacity=".32"/>
-<g fill="none" stroke="#ffe2b3"><circle class="ping" cx="600.73" cy="136.50" r="7" style="animation-delay:-7.8087s"/><circle class="ping" cx="732.42" cy="136.50" r="7" style="animation-delay:-5.3914s"/><circle class="ping" cx="814.73" cy="152.50" r="7" style="animation-delay:-3.8523s"/><circle class="ping" cx="831.19" cy="136.50" r="7" style="animation-delay:-3.4310s"/><circle class="ping" cx="831.19" cy="168.50" r="7" style="animation-delay:-2.8436s"/><circle class="ping" cx="847.65" cy="136.50" r="7" style="animation-delay:-2.1831s"/><circle class="ping" cx="864.12" cy="152.50" r="7" style="animation-delay:-1.7617s"/><circle class="ping" cx="880.58" cy="184.50" r="7" style="animation-delay:-1.1012s"/><circle class="ping" cx="897.04" cy="184.50" r="7" style="animation-delay:-0.7990s"/></g>
+<path d="M 46.00 160.00 L 600.73 136.50 L 732.42 136.50 L 814.73 152.50 L 831.19 168.50 L 847.65 136.50 L 864.12 152.50 L 880.58 184.50 L 897.04 184.50 L 926.00 152.00" fill="none" stroke="#ca8ecf" stroke-width="1.3" stroke-linejoin="round" opacity=".32"/>
+<g fill="none" stroke="#ffe2b3"><circle class="ping" cx="600.73" cy="136.50" r="7" style="animation-delay:-7.4649s"/><circle class="ping" cx="732.42" cy="136.50" r="7" style="animation-delay:-4.9661s"/><circle class="ping" cx="814.73" cy="152.50" r="7" style="animation-delay:-3.3751s"/><circle class="ping" cx="831.19" cy="168.50" r="7" style="animation-delay:-2.9395s"/><circle class="ping" cx="847.65" cy="136.50" r="7" style="animation-delay:-2.2567s"/><circle class="ping" cx="864.12" cy="152.50" r="7" style="animation-delay:-1.8211s"/><circle class="ping" cx="880.58" cy="184.50" r="7" style="animation-delay:-1.1383s"/><circle class="ping" cx="897.04" cy="184.50" r="7" style="animation-delay:-0.8260s"/></g>
 <g><circle r="9" fill="#ffb8a8" opacity=".26"/><circle r="3.7" fill="#fff1cf"/>
-<animateMotion dur="18s" repeatCount="indefinite" path="M 46.00 160.00 L 600.73 136.50 L 732.42 136.50 L 814.73 152.50 L 831.19 136.50 L 831.19 168.50 L 847.65 136.50 L 864.12 152.50 L 880.58 184.50 L 897.04 184.50 L 926.00 152.00"/></g></g>
+<animateMotion dur="18s" repeatCount="indefinite" path="M 46.00 160.00 L 600.73 136.50 L 732.42 136.50 L 814.73 152.50 L 831.19 168.50 L 847.65 136.50 L 864.12 152.50 L 880.58 184.50 L 897.04 184.50 L 926.00 152.00"/></g></g>
 <path d="M36 220H924" stroke="#b998c5" stroke-opacity=".19"/>
-<text x="36" y="245" font-size="13" fill="#d7c8de">2025-12-07 — 2026-12-08　·　公开贡献</text>
+<text x="36" y="245" font-size="13" fill="#d7c8de">2025-12-07 — 2026-12-09　·　公开贡献</text>
 <g font-size="12" fill="#d7c8de"><text x="788" y="245">少</text><rect x="813" y="235" width="10" height="10" rx="2" fill="#403454"/><rect x="829" y="235" width="10" height="10" rx="2" fill="#82529b"/><rect x="845" y="235" width="10" height="10" rx="2" fill="#b76ba9"/><rect x="861" y="235" width="10" height="10" rx="2" fill="#ee90ad"/><rect x="877" y="235" width="10" height="10" rx="2" fill="#ffcf95"/><text x="901" y="245">多</text></g>
 </g><rect x=".5" y=".5" width="959" height="266" rx="20" fill="none" stroke="#67426e"/>
 </svg>
