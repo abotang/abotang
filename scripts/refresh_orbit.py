@@ -1,9 +1,8 @@
-"""Generate the profile orbit from GitHub's public contribution calendar."""
+"""Render a pixel snake using abotang's public GitHub calendar and attributed commits."""
 
 import argparse
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
-from math import dist
 from pathlib import Path
 from time import sleep
 from urllib.error import URLError
@@ -13,8 +12,7 @@ import xml.etree.ElementTree as ET
 
 URL = 'https://github.com/users/abotang/contributions'
 OUTPUT = Path(__file__).resolve().parents[1] / 'assets' / 'contributions-orbit.svg'
-COLORS = ['#403454', '#82529b', '#b76ba9', '#ee90ad', '#ffcf95']
-MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+COLORS = ['#213452', '#6f9cef', '#a099ff', '#ff8a87', '#ffce72']
 
 
 class Calendar(HTMLParser):
@@ -62,75 +60,218 @@ def fetch_calendar():
             sleep(2 ** (attempt + 1))
 
 
-def comet(active):
-    # Interpolate along the quiet stretches, then visit every active day in order.
-    points = [(46, 160), *active, (926, 152)]
-    if not active:
-        points.insert(1, (480, 121))
-    path = 'M ' + ' L '.join(f'{x:.2f} {y:.2f}' for x, y in points)
-    distances = [0.0]
-    for start, end in zip(points, points[1:]):
-        distances.append(distances[-1] + dist(start, end))
-    pulse = []
-    for (x, y), distance in zip(active, distances[1:]):
-        # A negative delay initializes the pulse at the matching phase of the comet.
-        delay = 18 * (distance / distances[-1] - 1)
-        pulse.append(f'<circle class="ping" cx="{x:.2f}" cy="{y:.2f}" r="7" style="animation-delay:{delay:.4f}s"/>')
-    return f'''<g class="motion">
-<path d="{path}" fill="none" stroke="#ca8ecf" stroke-width="1.3" stroke-linejoin="round" opacity=".32"/>
-<g fill="none" stroke="#ffe2b3">{''.join(pulse)}</g>
-<g><circle r="9" fill="#ffb8a8" opacity=".26"/><circle r="3.7" fill="#fff1cf"/>
-<animateMotion dur="18s" repeatCount="indefinite" path="{path}"/></g></g>'''
+def public_commits(first, last):
+    """Count abotang-authored commits by UTC commit date on owned public non-fork default branches."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    import json
+    from time import monotonic
+    from urllib.error import HTTPError
+    from urllib.parse import urlencode
+    from urllib.request import Request, urlopen
+
+    if first > last:
+        raise ValueError('Invalid date range')
+    user = 'abotang'
+    budget, deadline = 40, monotonic() + 120
+
+    def pages(path, **params):
+        nonlocal budget
+        page = 1
+        while True:
+            if not budget or monotonic() >= deadline:
+                raise RuntimeError('Commit request budget exhausted')
+            budget -= 1
+            query = urlencode(dict(params, per_page=100, page=page))
+            request = Request(f'https://api.github.com/{path}?{query}', headers={
+                'User-Agent': 'abotang-contribution-orbit', 'Accept': 'application/vnd.github+json'})
+            try:
+                with urlopen(request, timeout=10) as response:
+                    items = json.load(response)
+                    more = 'rel="next"' in response.headers.get('Link', '')
+                    if response.status != 200 or not isinstance(items, list) or (more and not items):
+                        raise ValueError('Incomplete GitHub response')
+            except HTTPError as error:
+                if error.code == 409 and path.endswith('/commits'):
+                    if json.load(error).get('message') == 'Git Repository is empty.':
+                        return
+                raise
+            yield from items
+            if not more:
+                return
+            page += 1
+
+    counts, seen = Counter(), set()
+    for repo in pages(f'users/{user}/repos', type='owner', sort='full_name'):
+        if repo['private'] or repo['fork'] or repo['owner']['login'].lower() != user:
+            continue
+        for entry in pages(f'repos/{user}/{repo["name"]}/commits', author=user,
+                           sha=repo['default_branch'], since=f'{first}T00:00:00Z',
+                           until=f'{last}T23:59:59Z'):
+            if entry['author'] is None or entry['author']['login'].lower() != user:
+                continue
+            stamp = datetime.fromisoformat(entry['commit']['committer']['date'].replace('Z', '+00:00'))
+            day = stamp.astimezone(timezone.utc).date()
+            if first <= day <= last and entry['sha'] not in seen:
+                seen.add(entry['sha'])
+                counts[day] += 1
+    return counts
 
 
-def render(days):
+def route(active, weeks):
+    """Cross each week once. Reverse vertical direction when it shortens the trip."""
+    from collections import defaultdict
+    cols = defaultdict(list)
+    for x, y in sorted(active):
+        cols[x].append(y)
+    points = [(-2, 3)]
+    def go(x, y):
+        a, b = points[-1]
+        while a != x:
+            a += 1
+            points.append((a, b))
+        while b != y:
+            b += 1 if y > b else -1
+            points.append((a, b))
+    # Use unoccupied weeks for the bends, never backtrack over the snake.
+    for x in range(weeks + 1):
+        y = points[-1][1]
+        if cols[x]:
+            lo, hi = cols[x][0], cols[x][-1]
+            if lo < y < hi:
+                # Avoid retracing a column on dense calendars.
+                return sweep(weeks)
+            go(x, hi if y <= lo else lo)
+        elif cols[x+1]:
+            lo, hi = cols[x+1][0], cols[x+1][-1]
+            go(x, lo if abs(y-lo) < abs(y-hi) else hi)
+        else:
+            go(x, {3:1, 9:5, 15:3, 23:1, 27:4}.get(x % 32, y))
+    go(weeks + 15, points[-1][1])
+    return points
+
+
+def sweep(weeks):
+    points = [(-2, 3), (-1, 3), (-1, 2), (-1, 1), (-1, 0)]
+    for x in range(weeks + 1):
+        points.extend((x, y) for y in (range(6, -1, -1) if x % 2 else range(7)))
+    points.extend((x, points[-1][1]) for x in range(weeks+1, weeks+16))
+    return points
+
+
+def draw_snake(active, weeks, xy):
+    route_cells = route(active, weeks)
+    eaten = [(n, pos) for n, pos in enumerate(route_cells) if pos in active]
+    assert len(eaten) == len(active)
+    steps = len(route_cells) - 1
+    # Begin with the snake on screen. Time is measured in grid steps.
+    period = max(15, steps * .155)
+    lead = min(28, max(2, eaten[0][0]-5)) if eaten else 14
+    seconds = period / steps
+    path = 'M' + ' '.join(f'{a:.2f},{b:.2f}' for a,b in map(xy, route_cells))
+    def moving(i, sprite, rotate='0'):
+        return (f'<g>{sprite}<animateMotion begin="{(i-lead)*seconds:.4f}s" '
+                f'dur="{period:.4f}s" rotate="{rotate}" repeatCount="indefinite">'
+                '<mpath xlink:href="#track"/></animateMotion></g>')
+    def interval(start, end, inside='1', outside='0'):
+        marks = [(0, inside if start==0 else outside)]
+        if start: marks.append((start, inside))
+        if end < steps: marks.append((end, outside))
+        marks.append((steps, outside))
+        times = ';'.join(f'{n/steps:.6f}' for n,v in marks)
+        values = ';'.join(v for n,v in marks)
+        return (f'<animate attributeName="opacity" calcMode="discrete" begin="{-lead*seconds:.4f}s" '
+                f'dur="{period:.4f}s" repeatCount="indefinite" keyTimes="{times}" values="{values}"/>')
+    head = ('<rect x="-9" y="-9" width="19" height="18" rx="5" fill="#8bffdb"/>'
+            '<path fill="#0a1a32" d="M2 -7h4v5H2zM2 2h4v5H2z"/>'
+            '<path fill="#ff796f" d="M10 -1h5v-2h2v2h-2v2h2v2h-2V1h-5z"/>')
+    bits = [f'<defs><path id="track" d="{path}"/></defs>']
+    score, sparkles, targets = [], [], []
+    colors = ['#4a80bf','#469ed1','#20b7c4','#23d6c4','#56ebbd']
+    for i in reversed(range(1, min(12, 6+len(active)))):
+        size = 17 - min(5,i//2)
+        c = colors[max(0,5-i)]
+        body = moving(i, f'<rect x="{-size/2}" y="{-size/2}" width="{size}" height="{size}" rx="4" fill="{c}"/>')
+        if i>5:
+            body = f'<g opacity="0">{interval(eaten[i-6][0],steps)}{body}</g>'
+        bits.append(body)
+    bits.append(moving(0, head, 'auto'))
+    for n, pos in eaten:
+        x, y = xy(pos)
+        color = COLORS[active[pos]]
+        targets.append(f'<g class="fruit" transform="translate({x:.2f} {y:.2f})" fill="{color}"><use xlink:href="#fruit"/>{interval(n,steps,".26","1")}</g>')
+        sparkles.append(f'<g transform="translate({x:.2f} {y:.2f})" opacity="0" fill="{color}"><use xlink:href="#pop"/>{interval(n, n+1.65)}</g>')
+    starts = [0] + [n for n,pos in eaten] + [steps]
+    for i, (a,b) in enumerate(zip(starts, starts[1:])):
+        value = 'CLEAR!' if i == len(active) and i else f'{i:02} / {len(active):02}'
+        score.append(f'<text x="985" y="269" text-anchor="end" opacity="0">{value}{interval(a,b)}</text>')
+    return (f'<g>{"".join(targets)}</g><g class="motion"><g clip-path="url(#board)">'
+            + ''.join(bits) + '</g>' + ''.join(sparkles)
+            + '<g class="score" font-family="Consolas,monospace" font-weight="bold" font-size="18" fill="#78f9da">'
+            + '<text x="798" y="269" fill="#91a9cf">SCORE</text>' + ''.join(score) + '</g></g>')
+
+
+def render(days, commits=None, asof=None):
     first, last = min(days), max(days)
     sunday = first - timedelta(days=(first.weekday() + 1) % 7)
     weeks = (last - sunday).days // 7
-    grid, labels, active = [], [], []
+    def xy(pos):
+        week,row = pos
+        return (53 + 934 * week / weeks, 105 + 18 * row)
+    grid, labels, active = [], [], {}
     previous_label = -100
     for day, level in days.items():
-        week, row = divmod((day - sunday).days, 7)
-        x, y = 52 + 856 * week / weeks, 99 + 16 * row
-        grid.append(f'<rect x="{x:.2f}" y="{y}" width="11" height="11" rx="3" fill="{COLORS[level]}"><title>{day} · {level}/4</title></rect>')
-        if (day == first or day.day == 1) and x - previous_label > 43 and x < 900:
-            labels.append(f'<text x="{x:.2f}" y="85">{MONTHS[day.month-1]}</text>')
+        pos = divmod((day - sunday).days, 7)
+        x, y = xy(pos)
+        grid.append(f'M{x-7:.2f} {y-7}h14v14h-14z')
+        if (day == first or day.day == 1) and x - previous_label > 32 and x < 990:
+            labels.append(f'<text x="{x:.2f}" y="85">{day.month}月</text>')
             previous_label = x
         if level:
-            active.append((x + 5.5, y + 5.5))
-    legend = ''.join(f'<rect x="{813 + i*16}" y="235" width="10" height="10" rx="2" fill="{color}"/>' for i, color in enumerate(COLORS))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="267" viewBox="0 0 960 267" role="img" aria-labelledby="title desc">
-<title id="title">贡献星轨</title>
-<desc id="desc">{first} 至 {last} 的公开贡献日历，{len(active)} 个活跃日。颜色越亮，贡献越多。</desc>
+            active[pos] = level
+    # Commit counts and calendar levels measure different things.
+    stats = ''
+    detail = ''
+    if commits is not None:
+        label = '次提交' if asof == last else f'次提交（截至 {asof:%m/%d}）'
+        stats = f'<text x="786" y="48" text-anchor="end"><tspan class="num">{commits}</tspan> {label}</text>'
+        detail = f'截至 {asof}，自有公开非派生仓库的默认分支中有 {commits} 次署名为 abotang 的提交。'
+    stamp = f'data-commits="{commits}" data-asof="{asof}"' if commits is not None else ''
+    legend = ''.join(f'<rect x="{435 + i*19}" y="256" width="14" height="14" rx="3" fill="{color}"/>' for i,color in enumerate(COLORS))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="292" viewBox="0 0 1040 292" role="img" aria-labelledby="title desc" {stamp}>
+<title id="title">贡献贪吃蛇 · abotang</title>
+<desc id="desc">{first} 至 {last}，GitHub 贡献日历中有 {len(active)} 个活跃日。{detail}小蛇每吃掉一天的果实，得分加一。</desc>
 <style>
-text {{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif}}
-.ping {{opacity:0; animation:ping 18s linear infinite}}
-@keyframes ping {{0% {{opacity:.8}} 4%,100% {{opacity:0}}}}
-@media (prefers-reduced-motion:reduce) {{.motion {{display:none}}}}
+text {{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}}
+.num {{font:bold 29px Consolas,monospace;fill:#83f5d6}}
+@media (max-width:560px) {{
+  .caption {{font-size:33px}} .num {{font-size:38px}}
+  .stats {{font-size:25px}} .months {{font-size:19px}}
+  .legend {{font-size:21px}} .score {{font-size:24px}}
+}}
+@media (prefers-reduced-motion:reduce) {{.motion {{display:none}} .fruit {{opacity:1!important}}}}
 </style>
 <defs>
-  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#211436"/><stop offset=".48" stop-color="#33204c"/><stop offset="1" stop-color="#18132e"/></linearGradient>
-  <radialGradient id="aurora" cx=".77" cy="0" r=".82"><stop stop-color="#b44a9c" stop-opacity=".48"/><stop offset=".52" stop-color="#8e499f" stop-opacity=".16"/><stop offset="1" stop-color="#362155" stop-opacity="0"/></radialGradient>
-  <clipPath id="edge"><rect x=".5" y=".5" width="959" height="266" rx="20"/></clipPath>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1b33"/><stop offset="1" stop-color="#0d152c"/></linearGradient>
+  <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#4a7c9e" stroke-opacity=".05" d="M0 0H5"/></pattern>
+  <clipPath id="board"><rect x="38" y="90" width="966" height="142"/></clipPath>
+  <g id="fruit"><circle r="12" opacity=".17"/><path d="M-7-4h14v9H4v2H-4V5H-7Z"/><path fill="#97f7af" d="M-1-4v-4h3v2h3v2Z"/><path d="M-5-2h3v3h-3z" fill="#fff4d8"/></g>
+  <path id="pop" d="M-13-13h4v4h-4ZM9 9h4v4H9ZM9-13h4v4H9ZM-13 9h4v4h-4ZM-2-17h4v4h-4ZM-2 13h4v4h-4Z"/>
 </defs>
-<g clip-path="url(#edge)">
-<rect width="960" height="267" fill="url(#sky)"/><rect width="960" height="267" fill="url(#aurora)"/>
-<g fill="none" stroke-width="1.2">
-<path d="M480 0Q643 98 785 32T990 26" stroke="#f1a0c4" opacity=".25"/>
-<path d="M544 -1Q652 83 793 24T998 17" stroke="#fbd19d" opacity=".29"/>
-<path d="M610 -5Q684 65 814 13T987 8" stroke="#ef91c8" opacity=".19"/>
+<rect x="1" y="1" width="1038" height="290" rx="18" stroke="#243652" stroke-width="2" fill="url(#bg)"/>
+<rect x="2" y="2" width="1036" height="288" rx="17" fill="url(#lines)"/>
+<g transform="translate(40 24)" shape-rendering="crispEdges">
+  <path fill="#76f4d8" d="M4 4h4V0h22v4h5v5h3v16h-9v-4h-5v-4H14v4H9v4H0V9h4Z"/>
+  <path fill="#142641" d="M8 6h4v4h4v4h-4v4H8v-4H4v-4h4zM24 11h4v4h-4zM29 6h4v4h-4z"/>
 </g>
-<g fill="#fff0d4"><circle cx="498" cy="38" r="1.2"/><circle cx="718" cy="29" r="1.4"/><circle cx="809" cy="56" r="1.05"/><path d="m756 35 1.2 3.8 3.8 1.2-3.8 1.2-1.2 3.8-1.2-3.8-3.8-1.2 3.8-1.2Z" opacity=".8"/></g>
-<text x="36" y="47" fill="#fff2de" font-size="25" font-weight="600">贡献星轨</text>
-<text x="923" y="46" text-anchor="end" fill="#ffdaac" font-size="15">{len(active)} 个活跃日</text>
-<g font-size="12" fill="#d6c8df">{''.join(labels)}</g>
-<g fill="#c9bad2" text-anchor="middle" font-size="10"><text x="27" y="124">一</text><text x="27" y="156">三</text><text x="27" y="188">五</text></g>
-{chr(10).join(grid)}
-{comet(active)}
-<path d="M36 220H924" stroke="#b998c5" stroke-opacity=".19"/>
-<text x="36" y="245" font-size="13" fill="#d7c8de">{first} — {last}　·　公开贡献</text>
-<g font-size="12" fill="#d7c8de"><text x="788" y="245">少</text>{legend}<text x="901" y="245">多</text></g>
-</g><rect x=".5" y=".5" width="959" height="266" rx="20" fill="none" stroke="#67426e"/>
+<text class="caption" x="94" y="48" font-size="25" font-weight="700" fill="#fff5dd">贡献贪吃蛇</text>
+<g class="stats" fill="#c6d7ef" font-size="17">{stats}<text x="992" y="48" text-anchor="end"><tspan class="num">{len(active)}</tspan> 个活跃日</text></g>
+<g class="months" text-anchor="middle" fill="#99b2d2" font-size="14">{''.join(labels)}</g>
+<path d="{' '.join(grid)}" fill="{COLORS[0]}"/>
+<path d="M42 237H997" stroke="#273651"/>
+<g class="legend" font-size="15" fill="#a9bbd9"><text x="44" y="268">{first}  —  {last}</text>
+<text x="356" y="268">贡献少</text>{legend}<text x="541" y="268">多</text></g>
+{draw_snake(active, weeks, xy)}
 </svg>
 '''
 
@@ -138,16 +279,32 @@ text {{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif}}
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, help='Read a saved GitHub contributions HTML file')
+    parser.add_argument('--commits', type=int, help='Replay a known public commit count offline')
     args = parser.parse_args()
     days = read_calendar(args.source.read_text(encoding='utf-8')) if args.source else fetch_calendar()
-    svg = render(days).encode('utf-8')
+    last = max(days)
+    count, asof = args.commits, last
+    if args.source is None and count is None:
+        try:
+            count = sum(public_commits(min(days), last).values())
+        except (URLError, TimeoutError, ValueError, RuntimeError, KeyError, OSError) as error:
+            print(f'::warning::Commit count unavailable ({type(error).__name__}). Showing the last verified count if recent.')
+            if OUTPUT.exists():
+                old = ET.parse(OUTPUT).getroot()
+                if old.get('data-asof'):
+                    asof = date.fromisoformat(old.get('data-asof'))
+                    if last - timedelta(days=7) <= asof <= last:
+                        count = int(old.get('data-commits'))
+    svg = render(days,count,asof).encode('utf-8')
     ET.fromstring(svg)
     if not OUTPUT.exists() or OUTPUT.read_bytes() != svg:
         temporary = OUTPUT.with_suffix('.svg.tmp')
         temporary.write_bytes(svg)
         temporary.replace(OUTPUT)
-    print(f'Public calendar: {min(days)} through {max(days)}, {sum(level > 0 for level in days.values())} active days')
+    print(f'Public calendar: {min(days)} through {last}, {sum(level > 0 for level in days.values())} active days, commits: {count}')
 
 
 if __name__ == '__main__':
     main()
+
+

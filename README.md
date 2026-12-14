@@ -1,26 +1,27 @@
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/abotang/abotang@main/assets/hero.svg" width="100%" alt="强化学习 × LLM" />
+  <img src="./assets/hero.svg" width="100%" alt="abotang · 强化学习 × 大语言模型。戴耳机的小猫在屋顶看城市亮灯。" />
 </p>
+
+我用仿真轨迹研究智能体如何从反馈中学习，也写工具把它的决策过程画出来。
 
 <p align="center">
-  <a href="https://github.com/abotang/abotang/actions/workflows/refresh-orbit.yml"><img src="https://cdn.jsdelivr.net/gh/abotang/abotang@main/assets/contributions-orbit.svg" width="100%" alt="贡献星轨，每天更新。点击查看刷新记录。" /></a>
+  <a href="https://github.com/abotang/abotang/actions/workflows/refresh-orbit.yml"><img src="./assets/contributions-orbit.svg" width="100%" alt="贡献贪吃蛇。每个果实代表一个活跃日，颜色表示贡献强度。点击查看每日刷新记录。" /></a>
 </p>
 
-### 项目实验场
+<sub>一颗果实代表一个活跃日。提交数统计我在自己公开仓库默认分支上的署名提交，排除 Fork。</sub>
+
+### 项目精选
 
 <p align="center">
-  <a href="https://github.com/abotang/mozi"><img src="https://cdn.jsdelivr.net/gh/abotang/abotang@main/assets/project-01.svg" width="386" alt="Mozi RL：环境接口、轨迹采集与奖励" /></a>
-  <a href="https://github.com/abotang/Mozi-Agent"><img src="https://cdn.jsdelivr.net/gh/abotang/abotang@main/assets/project-02.svg" width="386" alt="Mozi Agent：多智能体编排与执行监控" /></a>
+  <a href="https://github.com/abotang/mozi"><img width="384" src="./assets/project-01.svg" alt="Mozi RL · 接入仿真环境，采集策略轨迹" /></a>
+  <a href="https://github.com/abotang/DPO-training-env."><img width="384" src="./assets/project-02.svg" alt="孔明 DPO · 对比模型回答，标注偏好数据" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/abotang/Visual-Behavior-Tree"><img src="https://cdn.jsdelivr.net/gh/abotang/abotang@main/assets/project-03.svg" width="386" alt="Behavior Tree Canvas：行为树编辑与 Python 导出" /></a>
-  <a href="https://github.com/abotang/Geometer-s-Sketchpad"><img src="https://cdn.jsdelivr.net/gh/abotang/abotang@main/assets/project-04.svg" width="386" alt="Geometry Lab：交互式立体几何与解析几何" /></a>
+  <a href="https://github.com/abotang/Visual-Behavior-Tree"><img width="384" src="./assets/project-03.svg" alt="行为树画布 · 拖拽节点，实时预览 Python" /></a>
+  <a href="https://github.com/abotang/Geometer-s-Sketchpad"><img width="384" src="./assets/project-04.svg" alt="几何实验室 · 旋转立体模型，绘制圆锥曲线" /></a>
 </p>
 
-### 我在探索的问题
+**[CS229 机器学习自学笔记](https://github.com/abotang/CS229-Machine-Learning)**　278 页中英对照讲义 · 28 个离线互动实验 · 6 个 NumPy 练习
 
-- **策略学习** · 如何设计观测与奖励，从仿真轨迹判断策略有没有学到预期行为？
-- **智能体** · 如何让模型调用工具，再根据执行结果调整下一步？
-- **可视化** · 如何把决策和执行过程变成容易检查、容易调试的界面？
+[浏览全部仓库 →](https://github.com/abotang?tab=repositories)
 
-[浏览全部公开仓库 ↗](https://github.com/abotang?tab=repositories)

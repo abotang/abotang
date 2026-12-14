@@ -1,22 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="470" height="139" viewBox="0 0 470 139" role="img" aria-labelledby="title">
-<title id="title">Mozi Agent · 多智能体编排与执行监控</title>
-<style>text {font-family:Microsoft YaHei, PingFang SC, Segoe UI, Arial, sans-serif} @media(prefers-reduced-motion:reduce) {.motion {display:none}}</style>
-
-<defs>
-  <linearGradient id="bg"><stop stop-color="#211a32"/><stop offset=".58" stop-color="#41203f"/><stop offset="1" stop-color="#281e3a"/></linearGradient>
-  <clipPath id="frame"><rect width="470" height="139" rx="14"/></clipPath>
-</defs>
-<g clip-path="url(#frame)">
-<rect width="470" height="139" fill="url(#bg)"/>
-<path d="M311 160 Q356 65 489 -11" fill="none" stroke="#ffb5df" stroke-opacity=".18"/>
-<path d="M325 163 Q367 75 486 2" fill="none" stroke="#ffb5df" stroke-opacity=".1"/>
-<g transform="translate(331 28)" stroke="#ffb5df" color="#ffb5df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7">
-<path d="M11 46 42 17 75 43 43 72Z M42 17 104 22 75 43 103 70 43 72"/>
-<g fill="currentColor"><circle cx="11" cy="46" r="5"/><circle cx="42" cy="17" r="6"/><circle cx="43" cy="72" r="5"/><circle cx="104" cy="22" r="4"/><circle cx="103" cy="70" r="4"/></g>
-<circle cx="75" cy="43" r="12"/><circle cx="75" cy="43" r="5" fill="currentColor"/></g>
-<path d="M23 24h34" stroke="#ffb5df" stroke-width="3" stroke-linecap="round"/>
-<text x="22" y="69" font-size="27" font-weight="500" fill="#fff3fb">Mozi Agent</text>
-<text x="24" y="106" font-size="19" fill="#e6d9eb">多智能体编排与执行监控</text>
-</g>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="158" viewBox="0 0 510 158" role="img" aria-labelledby="title">
+<title id="title">孔明 DPO · 对比模型回答，标注偏好数据</title>
+<style>
+text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+@keyframes float{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:no-preference){.sprite{animation:float 5.1s ease-in-out infinite}}
+</style>
+<defs><radialGradient id="halo" cx=".14" cy=".48" r=".32" gradientTransform="translate(0 .48) scale(1 2.5) translate(0 -.48)"><stop offset="0" stop-color="#ff8a84" stop-opacity="0.22"/><stop offset="0.55" stop-color="#ff8a84" stop-opacity="0.1"/><stop offset="1" stop-color="#ff8a84" stop-opacity="0"/></radialGradient></defs>
+<rect x="1" y="1" width="508" height="156" rx="17" fill="#0c192f" stroke="#2a3a54" stroke-width="2"/>
+<rect x="2" y="2" width="506" height="154" rx="16" fill="url(#halo)"/>
+<g opacity=".52"><path fill="#ff8a84" d="M144 59h2v2h-2ZM46 15h2v2h-2ZM22 43h2v2h-2ZM134 121h2v2h-2ZM78 131h2v2h-2ZM119 139h2v2h-2ZM19 141h2v2h-2Z"/></g>
+<path fill="#ff8a84" d="M21 47h4v4h4v4h-4v4h-4v-4h-4v-4h4zM120 102h3v3h3v3h-3v3h-3v-3h-3v-3h3z"/>
+<ellipse cx="77" cy="134" rx="36" ry="4" fill="#ff8a84" opacity=".13"/>
+<g transform="translate(30 32)"><g class="sprite"><path fill="#fcf3df" d="M8 0h56v4h-56ZM4 4h4v4h-4ZM12 4h48v4h-48ZM64 4h4v4h-4ZM0 8h4v4h-4ZM68 8h4v4h-4ZM0 12h4v4h-4ZM68 12h4v4h-4ZM0 16h4v4h-4ZM16 16h8v4h-8ZM36 16h8v4h-8ZM68 16h4v4h-4ZM0 20h4v4h-4ZM12 20h16v4h-16ZM32 20h16v4h-16ZM68 20h4v4h-4ZM0 24h4v4h-4ZM12 24h36v4h-36ZM68 24h4v4h-4ZM0 28h4v4h-4ZM16 28h28v4h-28ZM0 32h4v4h-4ZM20 32h20v4h-20ZM0 36h4v4h-4ZM24 36h12v4h-12ZM0 40h4v4h-4ZM28 40h4v4h-4ZM4 44h4v4h-4ZM8 48h32v4h-32ZM12 52h16v4h-16ZM12 56h12v4h-12ZM12 60h8v4h-8ZM12 64h4v4h-4Z"/><path fill="#ffba93" d="M8 4h4v4h-4ZM60 4h4v4h-4ZM4 8h4v4h-4ZM64 8h4v4h-4ZM4 12h4v4h-4ZM64 12h4v4h-4ZM4 16h4v4h-4ZM64 16h4v4h-4ZM4 20h4v4h-4ZM64 20h4v4h-4ZM4 24h4v4h-4ZM64 24h4v4h-4ZM4 28h4v4h-4ZM4 32h4v4h-4ZM4 36h4v4h-4ZM4 40h4v4h-4ZM8 44h32v4h-32Z"/><path fill="#f26b73" d="M8 8h56v4h-56ZM8 12h56v4h-56ZM8 16h8v4h-8ZM24 16h12v4h-12ZM44 16h20v4h-20ZM8 20h4v4h-4ZM28 20h4v4h-4ZM48 20h16v4h-16ZM8 24h4v4h-4ZM48 24h16v4h-16ZM8 28h8v4h-8ZM44 28h4v4h-4ZM8 32h12v4h-12ZM40 32h4v4h-4ZM8 36h16v4h-16ZM36 36h4v4h-4ZM8 40h20v4h-20ZM32 40h8v4h-8Z"/><path fill="#b3c0e6" d="M48 28h40v4h-40ZM44 32h8v4h-8ZM88 32h4v4h-4ZM40 36h4v4h-4ZM88 36h4v4h-4ZM40 40h4v4h-4ZM88 40h4v4h-4ZM40 44h4v4h-4ZM88 44h4v4h-4ZM40 48h4v4h-4ZM88 48h4v4h-4ZM40 52h4v4h-4ZM88 52h4v4h-4ZM40 56h4v4h-4ZM88 56h4v4h-4ZM40 60h4v4h-4ZM88 60h4v4h-4ZM44 64h4v4h-4ZM84 64h4v4h-4ZM48 68h36v4h-36ZM68 72h12v4h-12ZM72 76h8v4h-8ZM76 80h4v4h-4Z"/><path fill="#cdfff0" d="M52 32h36v4h-36ZM44 36h4v4h-4ZM44 40h4v4h-4ZM44 44h4v4h-4ZM44 48h4v4h-4ZM44 52h4v4h-4ZM44 56h4v4h-4ZM44 60h4v4h-4Z"/><path fill="#132342" d="M48 36h4v4h-4ZM60 36h24v4h-24ZM48 40h36v4h-36ZM48 44h36v4h-36ZM48 48h4v4h-4ZM60 48h4v4h-4ZM72 48h8v4h-8ZM48 52h36v4h-36ZM48 56h36v4h-36ZM48 60h36v4h-36Z"/><path fill="#1f77a0" d="M52 36h8v4h-8ZM84 36h4v4h-4ZM84 40h4v4h-4ZM84 44h4v4h-4ZM84 48h4v4h-4ZM84 52h4v4h-4ZM84 56h4v4h-4ZM84 60h4v4h-4ZM48 64h36v4h-36Z"/><path fill="#74f6d9" d="M52 48h8v4h-8ZM64 48h8v4h-8ZM80 48h4v4h-4Z"/></g></g>
+<text x="153" y="70" font-weight="700" font-size="32" fill="#fff4df">孔明 DPO</text>
+<text x="154" y="110" font-size="21" fill="#b9cde6">对比模型回答，标注偏好数据</text>
+<path fill="#ff8a84" d="M463 28h20v20h-5V36l-15 15 -4 -4 15 -15h-11z"/>
 </svg>

@@ -1,22 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="470" height="139" viewBox="0 0 470 139" role="img" aria-labelledby="title">
-<title id="title">Mozi RL · 环境接口、轨迹采集与奖励</title>
-<style>text {font-family:Microsoft YaHei, PingFang SC, Segoe UI, Arial, sans-serif} @media(prefers-reduced-motion:reduce) {.motion {display:none}}</style>
-
-<defs>
-  <linearGradient id="bg"><stop stop-color="#211a32"/><stop offset=".58" stop-color="#42213d"/><stop offset="1" stop-color="#281e3a"/></linearGradient>
-  <clipPath id="frame"><rect width="470" height="139" rx="14"/></clipPath>
-</defs>
-<g clip-path="url(#frame)">
-<rect width="470" height="139" fill="url(#bg)"/>
-<path d="M311 160 Q356 65 489 -11" fill="none" stroke="#ffc996" stroke-opacity=".18"/>
-<path d="M325 163 Q367 75 486 2" fill="none" stroke="#ffc996" stroke-opacity=".1"/>
-<g transform="translate(331 28)" stroke="#ffc996" color="#ffc996" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7">
-<path d="M0 78h118 M9 59h101 M18 40h82" opacity=".25" stroke-dasharray="3 5"/>
-<path d="M8 70 25 57 34 62 52 40 61 46 80 28 89 34 109 14" stroke-width="3"/>
-<circle cx="52" cy="40" r="4"/><circle cx="109" cy="14" r="5"/></g>
-<path d="M23 24h34" stroke="#ffc996" stroke-width="3" stroke-linecap="round"/>
-<text x="22" y="69" font-size="27" font-weight="500" fill="#fff3fb">Mozi RL</text>
-<text x="24" y="106" font-size="19" fill="#e6d9eb">环境接口、轨迹采集与奖励</text>
-</g>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="158" viewBox="0 0 510 158" role="img" aria-labelledby="title">
+<title id="title">Mozi RL · 接入仿真环境，采集策略轨迹</title>
+<style>
+text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+@keyframes float{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:no-preference){.sprite{animation:float 5.1s ease-in-out infinite}}
+</style>
+<defs><radialGradient id="halo" cx=".14" cy=".48" r=".32" gradientTransform="translate(0 .48) scale(1 2.5) translate(0 -.48)"><stop offset="0" stop-color="#75f1d5" stop-opacity="0.22"/><stop offset="0.55" stop-color="#75f1d5" stop-opacity="0.1"/><stop offset="1" stop-color="#75f1d5" stop-opacity="0"/></radialGradient></defs>
+<rect x="1" y="1" width="508" height="156" rx="17" fill="#0c192f" stroke="#2a3a54" stroke-width="2"/>
+<rect x="2" y="2" width="506" height="154" rx="16" fill="url(#halo)"/>
+<g opacity=".52"><path fill="#75f1d5" d="M141 129h2v2h-2ZM110 20h2v2h-2ZM26 66h2v2h-2ZM27 117h2v2h-2ZM135 70h2v2h-2ZM128 54h2v2h-2ZM25 19h2v2h-2ZM19 131h2v2h-2ZM136 128h2v2h-2Z"/></g>
+<path fill="#75f1d5" d="M21 47h4v4h4v4h-4v4h-4v-4h-4v-4h4zM120 102h3v3h3v3h-3v3h-3v-3h-3v-3h3z"/>
+<ellipse cx="77" cy="134" rx="36" ry="4" fill="#75f1d5" opacity=".13"/>
+<g transform="translate(30 32)"><g class="sprite"><path fill="#74f6d9" d="M40 0h4v4h-4ZM8 32h4v4h-4ZM80 32h4v4h-4ZM8 36h4v4h-4ZM32 36h8v4h-8ZM52 36h8v4h-8ZM80 36h4v4h-4ZM8 40h4v4h-4ZM32 40h8v4h-8ZM52 40h8v4h-8ZM80 40h4v4h-4ZM40 60h12v4h-12ZM20 64h8v4h-8ZM64 64h8v4h-8ZM20 68h8v4h-8ZM48 68h4v4h-4ZM64 68h8v4h-8ZM40 84h12v4h-12Z"/><path fill="#ffd36f" d="M44 0h8v4h-8ZM40 4h12v4h-12Z"/><path fill="#687ca7" d="M44 8h4v4h-4ZM16 52h4v4h-4ZM72 52h4v4h-4ZM24 56h8v4h-8ZM60 56h8v4h-8ZM32 72h4v4h-4ZM52 72h8v4h-8ZM36 76h4v4h-4ZM52 76h4v4h-4Z"/><path fill="#b3c0e6" d="M36 12h20v4h-20ZM20 16h4v4h-4ZM68 16h4v4h-4ZM16 20h4v4h-4ZM72 20h4v4h-4ZM12 24h4v4h-4ZM24 24h44v4h-44ZM76 24h4v4h-4ZM12 28h4v4h-4ZM20 28h4v4h-4ZM68 28h4v4h-4ZM76 28h4v4h-4ZM12 32h8v4h-8ZM72 32h8v4h-8ZM12 36h4v4h-4ZM76 36h4v4h-4ZM12 40h4v4h-4ZM76 40h4v4h-4ZM12 44h4v4h-4ZM76 44h4v4h-4ZM12 48h4v4h-4ZM20 48h4v4h-4ZM68 48h4v4h-4ZM76 48h4v4h-4ZM20 52h8v4h-8ZM64 52h8v4h-8ZM32 56h28v4h-28ZM32 64h4v4h-4ZM56 64h4v4h-4ZM32 68h4v4h-4ZM56 68h4v4h-4ZM36 72h4v4h-4ZM40 76h12v4h-12Z"/><path fill="#fcf3df" d="M24 16h44v4h-44ZM20 20h52v4h-52ZM16 24h8v4h-8ZM68 24h8v4h-8ZM16 28h4v4h-4ZM72 28h4v4h-4ZM16 36h4v4h-4ZM72 36h4v4h-4ZM16 40h4v4h-4ZM72 40h4v4h-4ZM16 44h4v4h-4ZM72 44h4v4h-4ZM16 48h4v4h-4ZM72 48h4v4h-4ZM28 52h36v4h-36ZM36 64h20v4h-20ZM36 68h4v4h-4ZM52 68h4v4h-4ZM40 72h4v4h-4ZM48 72h4v4h-4Z"/><path fill="#1f77a0" d="M4 28h8v4h-8ZM80 28h8v4h-8ZM4 44h4v4h-4ZM84 44h4v4h-4ZM32 60h8v4h-8ZM52 60h8v4h-8ZM44 68h4v4h-4ZM20 72h8v4h-8ZM44 72h4v4h-4ZM64 72h8v4h-8ZM16 76h12v4h-12ZM64 76h12v4h-12ZM40 80h12v4h-12Z"/><path fill="#0a152f" d="M24 28h44v4h-44ZM20 32h4v4h-4ZM68 32h4v4h-4ZM20 36h8v4h-8ZM44 36h4v4h-4ZM64 36h8v4h-8ZM20 40h8v4h-8ZM44 40h4v4h-4ZM64 40h8v4h-8ZM20 44h8v4h-8ZM32 44h8v4h-8ZM44 44h4v4h-4ZM56 44h4v4h-4ZM64 44h8v4h-8ZM24 48h44v4h-44Z"/><path fill="#3fb8bc" d="M4 32h4v4h-4ZM84 32h4v4h-4ZM4 36h4v4h-4ZM84 36h4v4h-4ZM4 40h4v4h-4ZM84 40h4v4h-4ZM8 44h4v4h-4ZM80 44h4v4h-4ZM16 72h4v4h-4ZM72 72h4v4h-4Z"/><path fill="#132342" d="M24 32h44v4h-44ZM28 36h4v4h-4ZM40 36h4v4h-4ZM48 36h4v4h-4ZM60 36h4v4h-4ZM28 40h4v4h-4ZM40 40h4v4h-4ZM48 40h4v4h-4ZM60 40h4v4h-4ZM28 44h4v4h-4ZM40 44h4v4h-4ZM48 44h8v4h-8ZM60 44h4v4h-4ZM40 68h4v4h-4Z"/><path fill="#cdfff0" d="M16 68h4v4h-4ZM72 68h4v4h-4ZM44 88h4v4h-4Z"/></g></g>
+<text x="153" y="70" font-weight="700" font-size="32" fill="#fff4df">Mozi RL</text>
+<text x="154" y="110" font-size="21" fill="#b9cde6">接入仿真环境，采集策略轨迹</text>
+<path fill="#75f1d5" d="M463 28h20v20h-5V36l-15 15 -4 -4 15 -15h-11z"/>
 </svg>
