@@ -63,16 +63,16 @@ def fetch_calendar():
 def public_commits(first, last):
     """Count abotang-authored commits by UTC commit date on owned public non-fork default branches."""
     from collections import Counter
-    from datetime import datetime, timezone
     import json
+    from os import getenv
     from time import monotonic
     from urllib.error import HTTPError
     from urllib.parse import urlencode
-    from urllib.request import Request, urlopen
 
     if first > last:
         raise ValueError('Invalid date range')
     user = 'abotang'
+    token = getenv('GITHUB_TOKEN')
     budget, deadline = 40, monotonic() + 120
 
     def pages(path, **params):
@@ -85,6 +85,8 @@ def public_commits(first, last):
             query = urlencode(dict(params, per_page=100, page=page))
             request = Request(f'https://api.github.com/{path}?{query}', headers={
                 'User-Agent': 'abotang-contribution-orbit', 'Accept': 'application/vnd.github+json'})
+            if token:
+                request.add_unredirected_header('Authorization', f'Bearer {token}')
             try:
                 with urlopen(request, timeout=10) as response:
                     items = json.load(response)
@@ -95,6 +97,7 @@ def public_commits(first, last):
                 if error.code == 409 and path.endswith('/commits'):
                     if json.load(error).get('message') == 'Git Repository is empty.':
                         return
+                print(f'::warning::GitHub {path} returned HTTP {error.code}, remaining API quota: {error.headers.get("X-RateLimit-Remaining", "unknown")}')
                 raise
             yield from items
             if not more:

@@ -1,4 +1,4 @@
-name: Refresh contribution orbit
+name: Refresh contribution snake
 
 on:
   schedule:
@@ -27,7 +27,9 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           ref: ${{ github.event.repository.default_branch }}
-      - name: Read the public calendar and render the orbit
+      - name: Read the public calendar and render the snake
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/refresh_orbit.py
       - name: Publish changed calendar
         run: |
@@ -39,5 +41,5 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh public contribution orbit' -- "$asset"
+          git commit -m 'Update the contribution snake' -- "$asset"
           git push
